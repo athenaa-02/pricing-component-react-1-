@@ -1,10 +1,13 @@
-import React from "react";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import schema from "../validations/schema";
+import { useNavigate } from "react-router-dom";
 import { handleKeyDown, handlePaste } from "../validations/BlockNumbers";
 
-function Form() {
+
+function Form({setRegistered}) {
+  const navigate = useNavigate();
   const {
     register,
     handleSubmit,
@@ -18,15 +21,20 @@ function Form() {
     resolver: yupResolver(schema),
   });
 
+
+
   const submit = (data) => {
+    
     console.log(data);
+    navigate("/images");
+    setRegistered(true)
     reset();
   };
 
-  const password = watch("password");
-  const isRobot = watch("robot");
+  // const password = watch("password");
+  // const isRobot = watch("robot");
 
-  console.log(isRobot);
+  // console.log(isRobot);
 
   return (
     <>
@@ -35,11 +43,11 @@ function Form() {
           Submit a help request and we’ll get in touch shortly.
         </h1>
         <form onSubmit={handleSubmit(submit)} className="w-111.25 h-124.75 ">
-          <div className="flex flex-col ">
+          {/* <div className="flex flex-col "> */}
             {/* <label htmlFor="name" className="text-[15px]">
               enter your name
             </label> */}
-            <input
+            {/* <input
               type="text"
               id="name"
               className="border-b border-b-[#91A2B1] focus:outline-none pl-2 pb-4"
@@ -55,8 +63,7 @@ function Form() {
             )}
           </div>
           <div className="flex flex-col ">
-            
-             <input
+            <input
               type="email"
               id="email"
               className="border-b border-b-[#91A2B1] focus:outline-none pl-2 pb-4 pt-2"
@@ -65,12 +72,12 @@ function Form() {
             />
             {errors.email && (
               <p className="text-[red] text-[12px] ">{errors.email.message}</p>
-            )} 
-          </div>
-          <div className="flex flex-col ">
+            )}
+          </div> */}
+          {/* <div className="flex flex-col ">
             <label htmlFor="company" className="text-[15px]">
               enter your company name
-            </label> 
+            </label>
             <input
               type="text"
               id="company"
@@ -82,13 +89,13 @@ function Form() {
               <span className="text-[red] text-[12px]">
                 {errors.company.message}
               </span>
-            )} 
+            )}
           </div>
           <div className="flex flex-col  ">
-           <label htmlFor="title" className="text-[15px]">
+            <label htmlFor="title" className="text-[15px]">
               enter the title
-            </label> 
-             <input
+            </label>
+            <input
               type="text"
               id="title"
               className="border-b border-b-[#91A2B1] focus:outline-none pl-2 pb-4 pt-2"
@@ -100,7 +107,7 @@ function Form() {
             )}
           </div>
           <div className="flex flex-col ">
-             <label htmlFor="message" className="mb-6 text-[15px] ">
+            <label htmlFor="message" className="mb-6 text-[15px] ">
               enter a message
             </label>
             <input
@@ -118,8 +125,8 @@ function Form() {
             />
             {errors.message && (
               <p className="text-[red] text-[12px]">{errors.message.message}</p>
-            )} 
-          </div>
+            )}
+          </div> */}
           <div>
             <label htmlFor="password">password</label>
             <input
@@ -134,7 +141,7 @@ function Form() {
               </p>
             )}
           </div>
-          <div>
+          {/* <div>
             <label htmlFor="confirmPassword">confirmPassword</label>
             <input
               type="password"
@@ -152,7 +159,7 @@ function Form() {
                 {errors.confirmPassword.message}
               </p>
             )}
-          </div>
+          </div> */}
           <div className="mt-6 flex items-center gap-6.5">
             <div className="relative w-6 h-6">
               <input
@@ -184,12 +191,12 @@ function Form() {
             </label>
           </div>
           <div className="relative w-6 h-6">
-            <input
+            {/* <input
               type="checkbox"
               {...register("robot")}
               id="robot"
               className="peer w-6 h-6 appearance-none bg-[#C0CBD5] checked:bg-[#BA4270]"
-            />
+            /> */}
             <span className="absolute inset-0 hidden items-center justify-center peer-checked:flex pointer-events-none">
               <svg
                 width="14"
@@ -214,7 +221,7 @@ function Form() {
               i am not robot
             </label>
           </div>
-          {isRobot && <div>find only buses</div>}
+          {/* {isRobot && <div>find only buses</div>} */}
           <button
             type="submit"
             className="w-38 h-12 bg-transparent border border-[#36536B] rounded-3xl mt-6 hover:bg-[#36536B] hover:text-white text-[15px] font-bold text-[#36536B] tracking-[-0.12px]"
