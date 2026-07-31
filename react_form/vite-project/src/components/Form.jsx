@@ -1,5 +1,8 @@
 import React from "react";
 import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import schema from "../validations/schema";
+import { handleKeyDown, handlePaste } from "../validations/BlockNumbers";
 
 function Form() {
   const {
@@ -9,9 +12,10 @@ function Form() {
     reset,
     watch,
   } = useForm({
-    defaultValues: {
-      company: "Tech",
-    },
+    // defaultValues: {
+    //   company: "Tech",
+    // },
+    resolver: yupResolver(schema),
   });
 
   const submit = (data) => {
@@ -40,13 +44,9 @@ function Form() {
               id="name"
               className="border-b border-b-[#91A2B1] focus:outline-none pl-2 pb-4"
               placeholder="Name"
-              {...register("username", {
-                required: "name is empty, please enter your name",
-                minLength: {
-                  value: 2,
-                  message: "name must be min 2 characters",
-                },
-              })}
+              onKeyDown={handleKeyDown}
+              onPaste={handlePaste}
+              {...register("username")}
             />
             {errors.username && (
               <p className="text-[red] text-[12px]">
@@ -55,71 +55,55 @@ function Form() {
             )}
           </div>
           <div className="flex flex-col ">
-            {/* <label htmlFor="email" className="text-[15px]">
-              enter your email
-            </label> */}
-            {/* <input
+            
+             <input
               type="email"
               id="email"
               className="border-b border-b-[#91A2B1] focus:outline-none pl-2 pb-4 pt-2"
               placeholder="Email Address"
-              {...register("email", {
-                required: "Email is required",
-                pattern: {
-                  value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                  message: "Please enter a valid email address",
-                },
-              })}
+              {...register("email")}
             />
             {errors.email && (
               <p className="text-[red] text-[12px] ">{errors.email.message}</p>
-            )} */}
+            )} 
           </div>
           <div className="flex flex-col ">
-            {/* <label htmlFor="company" className="text-[15px]">
+            <label htmlFor="company" className="text-[15px]">
               enter your company name
-            </label> */}
-            {/* <input
+            </label> 
+            <input
               type="text"
               id="company"
               className="border-b border-b-[#91A2B1] focus:outline-none pl-2 pb-4 pt-2"
               placeholder="Company Name"
-              {...register("company", {
-                required: "company name is empty",
-              })}
+              {...register("company")}
             />
             {errors.company && (
               <span className="text-[red] text-[12px]">
                 {errors.company.message}
               </span>
-            )} */}
+            )} 
           </div>
           <div className="flex flex-col  ">
-            {/* <label htmlFor="title" className="text-[15px]">
+           <label htmlFor="title" className="text-[15px]">
               enter the title
-            </label> */}
-            {/* <input
+            </label> 
+             <input
               type="text"
               id="title"
               className="border-b border-b-[#91A2B1] focus:outline-none pl-2 pb-4 pt-2"
               placeholder="Title"
-              {...register("title", {
-                required: "title is empty, please enter your title",
-                minLength: {
-                  value: 2,
-                  message: "title must be min 2 characters",
-                },
-              })}
+              {...register("title")}
             />
             {errors.title && (
               <p className="text-[red] text-[12px]">{errors.title.message}</p>
-            )} */}
+            )}
           </div>
           <div className="flex flex-col ">
-            {/* <label htmlFor="message" className="mb-6 text-[15px] ">
+             <label htmlFor="message" className="mb-6 text-[15px] ">
               enter a message
-            </label> */}
-            {/* <input
+            </label>
+            <input
               type="message"
               id="message"
               className="border-b border-b-[#91A2B1] focus:outline-none pl-2 pb-14 pt-2"
@@ -134,19 +118,14 @@ function Form() {
             />
             {errors.message && (
               <p className="text-[red] text-[12px]">{errors.message.message}</p>
-            )} */}
+            )} 
           </div>
           <div>
             <label htmlFor="password">password</label>
             <input
               type="password"
               id="password"
-              {...register("password", {
-                required: "password is required",
-                validate: (text) => {
-                  return text.includes("@") || "please include @";
-                },
-              })}
+              {...register("password")}
               className="border-b border-b-[#91A2B1] focus:outline-none pl-2 pb-4 pt-2"
             />
             {errors.password && (
@@ -244,7 +223,6 @@ function Form() {
           </button>
         </form>
       </section>
-      
     </>
   );
 }

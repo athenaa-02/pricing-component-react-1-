@@ -7,7 +7,7 @@ function App() {
     <>
       <main className="bg-[#EDF3F8] min-h-screen flex flex-col items-center">
         <Form></Form>
-        <ImageSlider></ImageSlider>
+        {/* <ImageSlider></ImageSlider> */}
       </main>
     </>
   );
